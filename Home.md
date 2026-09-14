@@ -27,10 +27,10 @@ silently broke.
 
 | | |
 |---|---|
-| Automated tests | **165**, all passing — [see the report](Test-Report) |
+| Automated tests | **171**, all passing — [see the report](Test-Report) |
 | Test levels | domain unit, application integration, API, UI, BDD, smoke, performance |
-| Line coverage | **99.0%** full-stack · 88.9% branch — [how that is measured](Coverage-and-Quality) |
-| Defects found and fixed | **11**, each with steps and a fixing commit — [log](Defect-Log) |
+| Line coverage | **99.0%** full-stack · 88.9% branch, quality gate passing — [how that is measured](Coverage-and-Quality) |
+| Defects found and fixed | **12**, each with steps and a fixing commit — [log](Defect-Log) |
 | CI | six jobs on every pull request — [pipeline](CI-CD) |
 
 ## Start here

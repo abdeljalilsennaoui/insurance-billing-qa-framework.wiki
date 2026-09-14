@@ -1,6 +1,6 @@
 # Defect log
 
-Eleven defects found while building and stabilising the project. Every one was actually encountered —
+Twelve defects found while building and stabilising the project. Every one was actually encountered —
 none is an illustrative example written to fill a template — and each is linked to its fixing commit in
 [`docs/defect-reports.md`](https://github.com/abdeljalilsennaoui/insurance-billing-qa-framework/blob/main/docs/defect-reports.md),
 where each has steps to reproduce, expected and actual behaviour, root cause and resolution.
@@ -20,11 +20,19 @@ where each has steps to reproduce, expected and actual behaviour, root cause and
 | DEF-009 | SOAP endpoint rejects `application/xml` | Medium | SOAP suite |
 | DEF-010 | Surefire claims an `*IT` class and runs it without an application | Medium | Coverage work |
 | DEF-011 | `stalenessOf` escapes as a CDP error on a CI runner | High | CI, not local |
+| DEF-012 | The overdue rule is decided by the host's time zone | High | SonarQube Cloud static analysis |
 
-## The three worth reading first
+## The ones worth reading first
 
-**Three of the eleven were defects in the test infrastructure, not the application** — and those are the
+**Three of the twelve were defects in the test infrastructure, not the application** — and those are the
 dangerous ones, because each produced a green or healthy result while testing less than it claimed.
+
+**DEF-012 — the overdue rule read the host's time zone.** The one no test could have caught.
+`LocalDate.now()` resolves against `ZoneId.systemDefault()`, so whether an invoice was `OVERDUE` was a
+property of whichever machine the process started on. Every test evaluated the rule in the same zone the
+code did, so the test and the defect agreed with each other — and it sat inside code reporting as fully
+covered. Found by static analysis rather than by anything failing. See
+[Coverage and quality](Coverage-and-Quality) for why 99% line coverage did not help.
 
 **DEF-005 — test group selection silently ignored.** maven-failsafe-plugin 3.6.0 dropped support for
 `suiteXmlFiles`. It accepts the parameter, warns that it is unsupported, and runs every test class

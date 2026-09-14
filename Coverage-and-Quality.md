@@ -59,10 +59,15 @@ The figure is published and every gap is named instead.
 
 A line counts as covered if a test executed it, whether or not any assertion looked at what it did.
 
-The clearest example in this project: `Invoice` has **no `@Version`**, and two concurrent payments
-against the same invoice are untested — the load plan gives every thread its own invoice. Under real
-concurrency both could read the same balance and both be accepted. That is a plausible genuine defect,
-and it sits inside code that reports as fully covered.
+**This is not hypothetical here — it produced a real defect.** DEF-012: whether an invoice was
+`OVERDUE` was decided by `LocalDate.now()`, which reads the host's default time zone. Every one of the
+165 tests evaluated that rule in the same zone the code did, so the test and the defect agreed with each
+other, and the lines involved reported as fully covered. Static analysis found it; no amount of coverage
+would have.
+
+The one still open: `Invoice` has **no `@Version`**, and two concurrent payments against the same
+invoice are untested — the load plan gives every thread its own invoice. Under real concurrency both
+could read the same balance and both be accepted.
 
 Coverage found real things here all the same: six dead members with zero call sites, since deleted, and
 two endpoints at zero lines covered — one of which deletes every row in the database.
