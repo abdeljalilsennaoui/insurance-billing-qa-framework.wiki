@@ -11,10 +11,10 @@ The suites are layered so a failure points at a cause rather than at a symptom.
 |---|---:|---|---|
 | Domain unit | 27 | Plain objects | Billing arithmetic and state transitions |
 | Application integration | 39 | Spring context + MockMvc | Controllers, mapping, HTTP status semantics |
-| API automation | 52 | A running application over HTTP | The published REST and SOAP contract |
-| UI automation | 18 | A real browser | The console a user actually operates |
-| BDD | 20 | Both of the above | Behaviour stated in business language |
-| Smoke | 7 | A real browser | The critical path, fast, on an independent toolchain |
+| API automation | 108 | A running application over HTTP | The published REST and SOAP contract |
+| UI automation | 60 | A real browser | The consoles a user actually operates |
+| BDD | 43 | Both of the above | Behaviour stated in business language |
+| Smoke | 12 | A real browser | The critical path, fast, on an independent toolchain |
 | Performance | 1 plan | A running application | Behaviour under concurrent load |
 
 ## Deliberate departures from the usual advice

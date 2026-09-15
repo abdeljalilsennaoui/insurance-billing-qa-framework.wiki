@@ -1,7 +1,8 @@
 # Insurance Billing QA Framework
 
-End-to-end QA automation for a simulated insurance billing platform — customers, policies, invoices and
-payments — built as portfolio work for a test automation role.
+End-to-end QA automation for a simulated insurance billing platform — customers, policies, invoices,
+policy terms with installment schedules and an append-only transaction ledger — built as portfolio work
+for a test automation role.
 
 **[Repository](https://github.com/abdeljalilsennaoui/insurance-billing-qa-framework)** ·
 **[Test execution report](Test-Report)** ·
@@ -14,7 +15,8 @@ payments — built as portfolio work for a test automation role.
 The repository contains two halves, deliberately kept apart:
 
 - **The system under test** — a Spring Boot 3 application with a REST API, a contract-first SOAP
-  endpoint and a server-rendered invoice console.
+  endpoint and a server-rendered bilingual console, in two personas: the policyholder's own billing
+  screens and an agent's portfolio view of the whole book.
 - **The QA automation** — API, UI, BDD, smoke and performance suites that exercise it the way a test
   automation engineer would exercise a real billing platform.
 
@@ -27,11 +29,15 @@ silently broke.
 
 | | |
 |---|---|
-| Automated tests | **171**, all passing — [see the report](Test-Report) |
+| Automated tests | **477**, all passing — [see the report](Test-Report) |
 | Test levels | domain unit, application integration, API, UI, BDD, smoke, performance |
-| Line coverage | **99.0%** full-stack · 88.9% branch, quality gate passing — [how that is measured](Coverage-and-Quality) |
-| Defects found and fixed | **12**, each with steps and a fixing commit — [log](Defect-Log) |
+| Line coverage | **98.4%** full-stack · 87.6% branch, quality gate passing — [how that is measured](Coverage-and-Quality) |
+| Defects found and fixed | **14**, each with steps and a fixing commit — [log](Defect-Log) |
 | CI | six jobs on every pull request — [pipeline](CI-CD) |
+| Version | **1.2.0** |
+
+The test counts above are **generated** from the reports of the last run rather than typed — see
+DEF-014 in the [defect log](Defect-Log), which is the defect that made that necessary.
 
 ## Start here
 
@@ -43,6 +49,26 @@ silently broke.
 | Know what coverage actually proves here | **[Coverage and quality](Coverage-and-Quality)** |
 | See what broke and how it was found | **[Defect log](Defect-Log)** |
 | Look at the pipeline | **[CI and CD](CI-CD)** |
+
+## What 1.2 added
+
+The application under test was a flat invoice list until 1.2: a policy raised an invoice, a payment
+reduced it. That is not the shape of commercial insurance billing, and the gap showed — the hardest
+rule in the domain was "don't overpay".
+
+1.2 gives it a domain worth testing:
+
+- **Policy terms and installment schedules.** A term is posted to the ledger in full when it is bound;
+  the schedule is a plan against that balance, not a set of separate charges. Schedules must sum back
+  to the term exactly, and the rounding remainder lands on the down payment.
+- **An append-only transaction ledger** with a running balance derived rather than stored, every amount
+  split into premium, tax, fee and suspense.
+- **Returned payments and NSF handling** — a reversal, a fee, and two counters that are deliberately not
+  the same counter.
+- **Bank details that cannot leak**, because no field holds a full account number.
+- **A bilingual EN/FR console**, with bundle parity enforced by a unit test.
+- **Two personas** — the policyholder's screens and an agent's portfolio grid — rendering the *same*
+  markup, with tests that compare them figure for figure.
 
 ## A note on this wiki
 

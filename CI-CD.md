@@ -9,10 +9,10 @@ someone having run the suites locally.
 | # | Job | What it does |
 |---|---|---|
 | 1 | **Build and application tests** | Builds every module, runs the 66 unit and integration tests, publishes the application jar and its coverage data |
-| 2 | **API automation** | Downloads that jar, starts it, runs 52 REST Assured tests |
-| 3 | **UI automation** | The same, for 18 Selenium tests |
-| 4 | **BDD scenarios** | The same, for 20 Cucumber scenarios |
-| 5 | **Smoke suite** | The same, for 7 Cypress tests |
+| 2 | **API automation** | Downloads that jar, starts it, runs 104 REST Assured tests |
+| 3 | **UI automation** | The same, for 60 Selenium tests |
+| 4 | **BDD scenarios** | The same, for 43 Cucumber scenarios |
+| 5 | **Smoke suite** | The same, for 12 Cypress tests |
 | 6 | **Coverage and static analysis** | Merges the coverage data jobs 1–4 produced, renders the full-stack report, submits it to Codecov and SonarQube Cloud |
 
 Jobs 2 to 5 run in parallel and each takes a few minutes; the whole pipeline is under ten.
@@ -41,7 +41,7 @@ a red run needs and a green run does not.
 it running only delays the one that matters.
 
 **The `test-support` group is excluded from CI.** It wipes the database, so it cannot run beside the
-parallel regression suite. It runs alone, locally, via `scripts/coverage.sh`. 169 of the 171 tests run on
+parallel regression suite. It runs alone, locally, via `scripts/coverage.sh`. 473 of the 477 tests run on
 every pull request; those two are the exception, and the reason is written down rather than left as a
 gap in the count.
 

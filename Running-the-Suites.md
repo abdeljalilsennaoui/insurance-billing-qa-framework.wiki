@@ -10,7 +10,7 @@ Everything here has been run on macOS with JDK 21 and on Ubuntu runners in CI. F
 | JDK | 21 — the build targets it via `maven.compiler.release`, and CI pins the same major |
 | Maven | 3.9+ |
 | Browser | Google Chrome. No driver to install: Selenium Manager resolves a matching chromedriver at runtime |
-| Node | 20+, only for the Cypress smoke suite |
+| Node | 22+, only for the Cypress smoke suite |
 
 ## Everything, in one command
 
@@ -41,9 +41,9 @@ mvn -B verify -pl qa-bdd-tests
 ( cd cypress && npx cypress run )
 
 # Narrower slices of the API suite by TestNG group
-mvn -B verify -pl qa-api-tests -Dapi.groups=smoke        # 7 tests, critical path
+mvn -B verify -pl qa-api-tests -Dapi.groups=smoke        # 13 tests, critical path
 mvn -B verify -pl qa-api-tests -Dapi.groups=negative     # 33 rejection scenarios
-mvn -B verify -pl qa-api-tests -Dapi.groups=regression   # 52 tests, the CI default
+mvn -B verify -pl qa-api-tests -Dapi.groups=regression   # 104 tests, the CI default
 mvn -B verify -pl qa-api-tests -Dapi.groups=soap         # 7 SOAP tests
 
 # Point any suite somewhere else
@@ -98,5 +98,5 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 21)   # macOS
 
 ## What a clean run looks like
 
-171 tests, all passing, in about nine minutes end to end — the per-suite breakdown and the durations are
+477 tests, all passing, in about four minutes end to end — the per-suite breakdown and the durations are
 in the [test report](Test-Report).

@@ -15,8 +15,8 @@ and
 
 | Metric | In-process | Full-stack |
 |---|---:|---:|
-| Line | 91.0% | **99.0%** |
-| Branch | 88.9% | **88.9%** |
+| Line | 91.5% | **98.4%** |
+| Branch | 83.3% | **87.6%** |
 | Class | 95.2% | **100%** |
 
 ![JaCoCo full-stack coverage report](https://raw.githubusercontent.com/wiki/abdeljalilsennaoui/insurance-billing-qa-framework/screenshots/09-coverage-jacoco.png)
@@ -40,7 +40,7 @@ agent recorded in the application it drove, and a final job merges all five and 
 
 ## Branch coverage is the honest number
 
-88.9%, and it did not improve when the black-box suites were included — because all six missed branches
+87.6%, and it barely improves when the black-box suites are included — because the missed branches
 are unreachable through any route the application offers. Each is named individually in
 [`docs/coverage.md`](https://github.com/abdeljalilsennaoui/insurance-billing-qa-framework/blob/main/docs/coverage.md):
 a `policy == null` guard on invoices that are always created against a policy, a `CANCELLED` check in
@@ -61,7 +61,7 @@ A line counts as covered if a test executed it, whether or not any assertion loo
 
 **This is not hypothetical here — it produced a real defect.** DEF-012: whether an invoice was
 `OVERDUE` was decided by `LocalDate.now()`, which reads the host's default time zone. Every one of the
-165 tests evaluated that rule in the same zone the code did, so the test and the defect agreed with each
+Every test evaluated that rule in the same zone the code did, so the test and the defect agreed with each
 other, and the lines involved reported as fully covered. Static analysis found it; no amount of coverage
 would have.
 

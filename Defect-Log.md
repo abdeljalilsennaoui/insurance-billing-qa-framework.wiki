@@ -21,10 +21,12 @@ where each has steps to reproduce, expected and actual behaviour, root cause and
 | DEF-010 | Surefire claims an `*IT` class and runs it without an application | Medium | Coverage work |
 | DEF-011 | `stalenessOf` escapes as a CDP error on a CI runner | High | CI, not local |
 | DEF-012 | The overdue rule is decided by the host's time zone | High | SonarQube Cloud static analysis |
+| DEF-013 | Language switch renders with no destination on a new page | Medium | Agent console tests |
+| DEF-014 | Documented test counts drifted apart from the suite | Low | Documentation audit |
 
 ## The ones worth reading first
 
-**Three of the twelve were defects in the test infrastructure, not the application** — and those are the
+**Three of the fourteen were defects in the test infrastructure, not the application** — and those are the
 dangerous ones, because each produced a green or healthy result while testing less than it claimed.
 
 **DEF-012 — the overdue rule read the host's time zone.** The one no test could have caught.
@@ -49,6 +51,24 @@ the textbook way to detect navigation. When ChromeDriver discards a document mid
 `WebDriverException: Node with given id does not belong to the document`, which `stalenessOf` does not
 catch. It passed consistently on a developer machine and failed on the runner. The fix asks the document
 about itself instead, so it never touches a reference that may already be dead.
+
+**DEF-013 — a language switch with nowhere to go.** The bilingual header is built from a model
+attribute supplied by a `@ControllerAdvice` scoped to named controller types. A new screen has to be
+added to that list, and nothing fails when it is not: Thymeleaf renders the null as an empty string, so
+the page serves a 200 with a switch that looks finished and strands every French reader. Found by a
+test written for the new console, not by looking at it. The regression guard walks **every console
+path** rather than the list of controllers — a test reading the list would have agreed with the defect.
+
+**DEF-014 — the documentation's own numbers had drifted.** Eight figures disagreed across five
+documents: 171 tests in one place and 165 in another, twelve defects here and nine there. Nothing was
+miscalculated and no user was affected, which is exactly why it matters — this project's argument is
+that its claims can be checked, and a reader who finds two numbers for the same fact has a reason to
+stop checking the others. Fixed by generating the counts instead of typing them: a script reads the
+last run's surefire XML and Cucumber JSON, every documented figure is marked with which total it
+claims to be, and CI fails on any disagreement.
+
+Both are the same defect in different materials — a list kept in step with a population by somebody
+remembering — and both were fixed by checking the population instead of the list.
 
 ## How defects were managed
 
