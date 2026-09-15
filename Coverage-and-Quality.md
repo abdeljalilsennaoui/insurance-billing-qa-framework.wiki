@@ -19,7 +19,7 @@ and
 | Branch | 83.3% | **87.6%** |
 | Class | 95.2% | **100%** |
 
-![JaCoCo full-stack coverage report](https://raw.githubusercontent.com/wiki/abdeljalilsennaoui/insurance-billing-qa-framework/screenshots/09-coverage-jacoco.png)
+![JaCoCo full-stack coverage report](https://raw.githubusercontent.com/wiki/abdeljalilsennaoui/insurance-billing-qa-framework/screenshots/15-coverage-jacoco.png)
 
 ## Why there are two columns
 
